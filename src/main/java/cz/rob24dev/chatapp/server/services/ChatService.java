@@ -461,6 +461,7 @@ public class ChatService {
         if(chatReadStateRepository.markRead(chatId, requestorId, now) == 0) {
             chatReadStateRepository.save(new ChatReadState(chat, userService.getUserById(requestorId), now));
         }
+        pushNotificationService.markReadByChat(requestorId, chatId);
     }
 
     @Transactional

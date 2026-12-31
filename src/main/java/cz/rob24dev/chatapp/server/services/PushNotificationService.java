@@ -191,6 +191,12 @@ public class PushNotificationService {
     }
 
     @Transactional
+    public void markReadByChat(UUID userId, UUID chatId) {
+        if (userId == null || chatId == null) return;
+        notificationsRepository.markReadByChat(userId, chatId);
+    }
+
+    @Transactional
     public void createAndDispatch(User recipient,
                                   User actor,
                                   NotificationType type,

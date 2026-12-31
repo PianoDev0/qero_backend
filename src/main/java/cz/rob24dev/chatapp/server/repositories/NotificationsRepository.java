@@ -39,5 +39,9 @@ public interface NotificationsRepository extends JpaRepository<Notification, UUI
     @Query("update Notification n set n.read = true where n.id = :id and n.recipient.id = :recipientId")
     int markOneRead(@Param("id") UUID id, @Param("recipientId") UUID recipientId);
 
+    @Modifying
+    @Query("update Notification n set n.read = true where n.recipient.id = :recipientId and n.chatId = :chatId and n.read = false")
+    int markReadByChat(@Param("recipientId") UUID recipientId, @Param("chatId") UUID chatId);
+
     void deleteByRecipient_Id(UUID recipientId);
 }
